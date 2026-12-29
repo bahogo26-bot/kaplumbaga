@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaplumbağa Terbiyecisi</title>
+<meta name="claude:search" content="Osman Hamdi Bey’in Kaplumbağa Terbiyecisi tablosunu öğrencilere tanıtan kısa bir Türkçe sayfa. Eser bilgileri, müzedeki görsele bağlantı, etkileşimli sorular ve bir düşünme etkinliği içerir.">
+<style>
+:root{--bg:#eef3ee;--ink:#14332f;--card:#fff;--tile:#1f6f68;--robe:#a8322a;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f211f;--ink:#e6efe9;--card:#18302d;--tile:#6cc0b4;--robe:#ee8a7e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f211f;--ink:#e6efe9;--card:#18302d;--tile:#6cc0b4;--robe:#ee8a7e;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,serif}
+main{max-width:36rem;margin:auto;padding:1.5rem 1.1rem 3rem}
+h1{font-size:2.3rem;line-height:1.1;color:var(--robe);margin:0 0 .3rem}
+h2{color:var(--tile);margin:2.2rem 0 .6rem;font-size:1.35rem}
+a.btn,button{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;padding:.7rem .9rem;margin:.4rem 0;border:2px solid var(--tile);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.ok{background:var(--tile)!important;color:var(--bg)!important}
+.no{border-color:var(--robe)!important}
+fieldset{border:0;padding:0;margin:1.4rem 0}legend{font-weight:bold}
+textarea{width:100%;box-sizing:border-box;min-height:6rem;font:inherit;padding:.7rem;border:2px solid var(--tile);border-radius:8px;background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>Kaplumbağa Terbiyecisi</h1>
+<p>Osman Hamdi Bey, 1906. Tuval üzerine yağlı boya, yaklaşık 221 × 120 cm. İstanbul, Pera Müzesi.</p>
+<a class="btn" href="https://www.peramuzesi.org.tr/eser/kaplumbaga-terbiyecisi/1/40" target="_blank" rel="noopener">Tablonun görselini Pera Müzesi’nin sayfasında aç</a>
+
+<h2>Tabloda ne görüyoruz?</h2>
+<p>Kırmızı giysili bir adam, ellerini arkasında kavuşturmuş, yerde yaprak yiyen kaplumbağaları izliyor. Elinde bir ney, sırtında da asılı bir çalgı var. Acele etmiyor, sabırla bekliyor.</p>
+
+<h2>Ressam kimdir?</h2>
+<p>Osman Hamdi Bey (1842–1910) ressam, arkeolog ve müzeciydi. Müze-i Hümayun’u yönetti ve güzel sanatlar okulu Sanayi-i Nefise’yi kurdu.</p>
+
+<h2>Eserin hikâyesi</h2>
+<p>Tablo 1906’da Paris Salonu’nda “Kaplumbağalı Adam” adıyla sergilendi. Ressamın, 1869’da bir dergide gördüğü kaplumbağa oynatıcısı gravüründen esinlenmiş olabileceği düşünülür. 1907’de ikinci bir versiyonunu da yaptı. Eser sıkça, yavaş ilerleyen yenileşme çabalarına bir gönderme olarak yorumlanır.</p>
+
+<h2>Kendini sına</h2>
+<div id="quiz"></div>
+<p id="score" aria-live="polite"></p>
+
+<h2>Sen ne düşünüyorsun?</h2>
+<p>Kaplumbağalar sence neyi temsil ediyor? Tabloya bakarak bir nedenini yaz, sonra arkadaşınla tartış.</p>
+<textarea aria-label="Yorumun" placeholder="Bence kaplumbağalar… çünkü…"></textarea>
+<p><small>Yazdığın yorum kaydedilmez ve kimseye gönderilmez.</small></p>
+</main>
+<script>
+const Q=[
+["Tabloyu kim yaptı?",["Şeker Ahmed Paşa","Osman Hamdi Bey","İbrahim Çallı"],1],
+["İlk versiyon hangi yıl yapıldı?",["1869","1906","1923"],1],
+["1906 tarihli tabloda kaç kaplumbağa var?",["3","5","8"],1],
+["Bu tablo bugün hangi müzede?",["Pera Müzesi","Topkapı Sarayı","İstanbul Modern"],0],
+["Adamın elindeki çalgı hangisi?",["Ney","Keman","Ud"],0]];
+let dogru=0,cevap=0;
+Q.forEach(([s,o,d])=>{
+ const f=document.createElement("fieldset");f.innerHTML="<legend>"+s+"</legend>";
+ const n=document.createElement("p");n.setAttribute("aria-live","polite");
+ o.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.textContent=t;
+  b.onclick=()=>{if(f.dataset.x)return;f.dataset.x=1;cevap++;
+   f.querySelectorAll("button")[d].classList.add("ok");
+   if(i===d){dogru++;n.textContent="Doğru!"}else{b.classList.add("no");n.textContent="Yanlış. Doğru cevap: "+o[d]}
+   if(cevap===Q.length)score.textContent="Sonuç: "+Q.length+" soruda "+dogru+" doğru."};
+  f.appendChild(b)});
+ f.appendChild(n);quiz.appendChild(f)});
+</script>
+</body>
+</html>
